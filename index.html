@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links</title>
+  <meta name="description" content="Session Materials">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --dark-blue: #00295b;
+      --blue: #0080ff;
+      --yellow: #def74f;
+      --beige: #f7f5f0;
+      --white: #ffffff;
+      --ink-60: rgba(0, 41, 91, 0.62);
+      --ink-30: rgba(0, 41, 91, 0.16);
+      --radius: 16px;
+      --max-w: 460px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--beige);
+      color: var(--dark-blue);
+      font-family: "Instrument Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 28px 20px 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* --- decorative network pattern (signature element) --- */
+    .field {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .field svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* --- top bar: language switcher --- */
+    .topbar {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max-w);
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+      background: var(--white);
+      border: 1px solid var(--ink-30);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .lang-switch button {
+      all: unset;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: var(--ink-60);
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--dark-blue);
+      color: var(--white);
+    }
+
+    .lang-switch button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* --- main card --- */
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max-w);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--dark-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .mark span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 6vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+
+    p.desc {
+      margin: 0 0 34px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink-60);
+      max-width: 38ch;
+    }
+
+    /* --- links / buttons --- */
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      all: unset;
+      box-sizing: border-box;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--dark-blue);
+      outline-offset: 3px;
+    }
+
+    .btn .icon {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn .label {
+      flex: 1;
+      text-align: left;
+    }
+
+    .btn .chevron {
+      flex: 0 0 auto;
+      opacity: 0.55;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--dark-blue);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 18px rgba(222, 247, 79, 0.55);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--dark-blue);
+      border: 1.5px solid var(--ink-30);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue);
+    }
+
+    .btn-dark {
+      background: var(--dark-blue);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: var(--blue);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 30px;
+      font-size: 12px;
+      color: var(--ink-60);
+    }
+
+    /* --- fullscreen chat overlay --- */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--beige);
+      display: none;
+      flex-direction: column;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .overlay-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--dark-blue);
+      color: var(--white);
+    }
+
+    .back-btn {
+      all: unset;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      transition: background .15s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .back-btn:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 2px;
+    }
+
+    .overlay-title {
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* container onde o BlipChat widget é injetado (via withTarget) */
+    .overlay-body {
+      flex: 1;
+      position: relative;
+    }
+
+    #blip-chat-target {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* o próprio widget do Blip cria um iframe dentro do target */
+    #blip-chat-target iframe {
+      width: 100% !important;
+      height: 100% !important;
+      border: 0 !important;
+      display: block !important;
+      position: static !important;
+    }
+
+    .overlay-empty {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      color: var(--ink-60);
+      font-size: 14px;
+      line-height: 1.6;
+      background: var(--beige);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+
+    @media (min-width:700px) {
+      body {
+        padding-top: 56px;
+      }
+
+      .btn {
+        font-size: 16.5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="field" aria-hidden="true">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+      <circle cx="40" cy="60" r="3" fill="#0080ff" opacity="0.35" />
+      <circle cx="120" cy="40" r="2" fill="#00295b" opacity="0.25" />
+      <circle cx="360" cy="90" r="4" fill="#def74f" opacity="0.55" />
+      <circle cx="300" cy="30" r="2" fill="#0080ff" opacity="0.3" />
+      <circle cx="20" cy="200" r="2.5" fill="#00295b" opacity="0.2" />
+      <circle cx="380" cy="260" r="3" fill="#0080ff" opacity="0.3" />
+      <circle cx="360" cy="720" r="3" fill="#def74f" opacity="0.5" />
+      <circle cx="30" cy="700" r="2" fill="#00295b" opacity="0.2" />
+      <circle cx="90" cy="760" r="4" fill="#0080ff" opacity="0.3" />
+      <line x1="40" y1="60" x2="120" y2="40" stroke="#00295b" stroke-width="1" opacity="0.15" />
+      <line x1="300" y1="30" x2="360" y2="90" stroke="#0080ff" stroke-width="1" opacity="0.2" />
+      <line x1="30" y1="700" x2="90" y2="760" stroke="#0080ff" stroke-width="1" opacity="0.18" />
+    </svg>
+  </div>
+
+  <div class="topbar">
+    <div class="lang-switch" role="group" aria-label="Idioma / Language / Idioma">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="mark" aria-hidden="true"><span></span></div>
+
+    <h1 data-i18n="title">Session Materials</h1>
+    <p class="desc" data-i18n="description">Hey! Did you attend the session at the Learning Arena here at Blip id 2026? Check out the materials for the session titled: The anatomy of a gamified agent to create interactive journeys in Blip Studio.</p>
+
+    <div class="links">
+      <button type="button" class="btn btn-primary" id="open-chat">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 5.5C4 4.67 4.67 4 5.5 4h13c.83 0 1.5.67 1.5 1.5v10c0 .83-.67 1.5-1.5 1.5H9l-4 3.5v-3.5H5.5C4.67 17 4 16.33 4 15.5v-10Z"
+              fill="currentColor" />
+          </svg>
+        </span>
+        <span class="label" data-i18n="chatLabel">Falar com a gente</span>
+        <span class="chevron">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+      </button>
+
+      <a class="btn btn-secondary" id="download-1" href="files/prompt.txt" download>
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="label" data-i18n="download1Label">Baixar arquivo 1</span>
+        <span class="chevron">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="btn btn-secondary" id="download-2" href="files/base_de_conhecimento.txt" download>
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="label" data-i18n="download2Label">Baixar arquivo 2</span>
+        <span class="chevron">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="btn btn-dark" id="linkedin-link" href="https://www.linkedin.com/in/pablohsouzas/?locale=en-US"
+        target="_blank" rel="noopener noreferrer">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2" />
+            <path d="M8 10.5v6M8 7.75v.01M12 16.5v-3.75c0-1.24.9-2.25 2-2.25s2 1.01 2 2.25V16.5" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="label" data-i18n="linkedinLabel">Meu LinkedIn</span>
+        <span class="chevron">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </main>
+
+  <footer data-i18n="footer">© 2026 — Todos os direitos reservados.</footer>
+
+  <div class="overlay" id="chat-overlay" role="dialog" aria-modal="true" aria-label="Chat">
+    <div class="overlay-bar">
+      <button type="button" class="back-btn" id="close-chat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span data-i18n="backLabel">Voltar</span>
+      </button>
+      <span class="overlay-title" data-i18n="chatLabel">Falar com o Protótipo</span>
+    </div>
+    <div class="overlay-body" id="overlay-body">
+      <div id="blip-chat-target"></div>
+      <div class="overlay-empty" id="chat-empty-msg"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/blip-chat-widget" type="text/javascript"></script>
+
+  <script>
+   
+    const CONFIG = {
+      chat: {
+        appKey: "cHJvdG90eXBlZWNvc3lzdGVtbWlzc2lvbjo2ZTdjNWJjNC1jODU4LTQ2ZDYtOWY0MS1iYmYyZDI5NzAxMDg=",
+        customCommonUrl: "https://protos-take-nick.chat.blip.ai/"
+      },
+
+      downloads: {
+        file1href: "files/prompt.txt",
+        file2href: "files/base_de_conhecimento.txt"
+      },
+
+      linkedinUrl: "https://www.linkedin.com/in/pablohsouzas/?locale=en-US",
+
+      translations: {
+        pt: {
+          pageTitle: "Materiais da Sessão",
+          title: "Materiais da Sessão",
+          description: "Ei! Participou da sessão na Learning Arena aqui no Blip id 2026? Consulte os materiais da sessão intitulada: A anatomia de um agente gamificado para criar jornadas interativas no Blip Studio.",
+          chatLabel: "Converse com o Protótipo",
+          download1Label: "Baixar Prompt",
+          download2Label: "Baixar Base de Conhecimento",
+          linkedinLabel: "Meu LinkedIn",
+          backLabel: "Voltar",
+          footer: "© 2026 — Todos os direitos reservados.",
+          chatEmpty: "O chat ainda não foi configurado."
+        },
+        en: {
+          pageTitle: "Session Materials",
+          title: "Session Materials",
+          description: "Hey! Did you attend the session at the Learning Arena here at Blip id 2026? Check out the materials for the session titled: The anatomy of a gamified agent to create interactive journeys in Blip Studio.",
+          chatLabel: "Chat with the Prototype",
+          download1Label: "Download Prompt",
+          download2Label: "Download Knowledge Base",
+          linkedinLabel: "My LinkedIn",
+          backLabel: "Back",
+          footer: "© 2026 — All rights reserved.",
+          chatEmpty: "The chat hasn't been configured yet."
+        },
+        es: {
+          pageTitle: "Materiales de la Sesión",
+          title: "Materiales de la Sesión",
+          description: "¡Hola! ¿Participaste en la sesión en la Learning Arena aquí en Blip id 2026? Consulta los materiales de la sesión titulada: La anatomía de un agente gamificado para crear jornadas interactivas en Blip Studio.",
+          chatLabel: "Chatea con el Prototipo",
+          download1Label: "Descargar Prompt",
+          download2Label: "Descargar Base de Conocimiento",
+          linkedinLabel: "Mi LinkedIn",
+          backLabel: "Volver",
+          footer: "© 2026 — Todos los derechos reservados.",
+          chatEmpty: "El chat aún no ha sido configurado."
+        }
+      }
+    };
+   
+
+    const STORAGE_KEY = "linktree-lang";
+    const supported = Object.keys(CONFIG.translations);
+    let currentDict = CONFIG.translations.pt;
+    let blipBuilt = false; 
+
+    function detectLang() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && supported.includes(saved)) return saved;
+      const nav = (navigator.language || "pt").slice(0, 2).toLowerCase();
+      return supported.includes(nav) ? nav : "pt";
+    }
+
+    function applyLang(lang) {
+      const dict = CONFIG.translations[lang] || CONFIG.translations.pt;
+      currentDict = dict;
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll(".lang-switch button").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+      });
+
+      localStorage.setItem(STORAGE_KEY, lang);
+
+      const emptyMsg = document.getElementById("chat-empty-msg");
+      if (emptyMsg.style.display !== "none") emptyMsg.textContent = dict.chatEmpty;
+    }
+
+    
+    function ensureBlipChat() {
+      const emptyMsg = document.getElementById("chat-empty-msg");
+
+      if (!CONFIG.chat.appKey || CONFIG.chat.appKey.trim() === "") {
+        emptyMsg.textContent = currentDict.chatEmpty;
+        emptyMsg.style.display = "flex";
+        return;
+      }
+
+      if (blipBuilt) return;
+      blipBuilt = true;
+
+      new BlipChat()
+        .withAppKey(CONFIG.chat.appKey)
+        .withTarget("blip-chat-target")
+        .withCustomCommonUrl(CONFIG.chat.customCommonUrl)
+        .withCustomStyle(`@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+body, * {
+  font-family: 'Instrument Sans', sans-serif !important;
+}
+
+/* fundo geral do chat = mesmo bege da página */
+#app {
+  background: #f7f5f0 !important;
+}
+
+/* cabeçalho do chat = azul escuro, como a barra do overlay "Voltar" */
+#blip-chat-header {
+  background: #00295b !important;
+  color: #f7f5f0 !important;
+}
+
+/* mensagens do bot: cartão claro sobre o bege, texto azul escuro */
+.bubble.left {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 41, 91, 0.16) !important;
+  border-radius: 16px 16px 16px 4px !important;
+  color: #00295b !important;
+}
+
+/* mensagens do usuário: azul da marca, com leve degradê para dar profundidade */
+.bubble.right {
+  background: linear-gradient(135deg, #00295b, #00295b) !important;
+  border-radius: 16px 16px 4px 16px !important;
+  color: #ffffff !important;
+}
+
+/* campo de digitação: mesmo tom neutro dos botões secundários da página */
+#msg-textarea {
+  background: #ffffff !important;
+  border: none !important;
+  color: #00295b !important;
+}
+
+#message-input {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(0, 41, 91, 0.16) !important;
+  color: #00295b !important;
+  border-radius: 12px !important;
+}
+
+
+/* botão de enviar: amarelo flúor — a única cor de alto contraste, reservada
+   para a ação principal, igual ao botão "Falar com o Protótipo" da página */
+.send-button {
+  background: #c5e319 !important;
+  color: #00295b !important;
+  border-radius: 999px !important;
+}`)
+        .build();
+    }
+
+    // wire up links / downloads
+    document.getElementById("download-1").href = CONFIG.downloads.file1href;
+    document.getElementById("download-2").href = CONFIG.downloads.file2href;
+    document.getElementById("linkedin-link").href = CONFIG.linkedinUrl;
+
+    // language switcher
+    document.querySelectorAll(".lang-switch button").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    // chat overlay open/close
+    const overlay = document.getElementById("chat-overlay");
+    document.getElementById("open-chat").addEventListener("click", () => {
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+      // espera o overlay ficar visível (com dimensões) antes de construir o widget
+      requestAnimationFrame(() => ensureBlipChat());
+    });
+    document.getElementById("close-chat").addEventListener("click", () => {
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("open")) {
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    });
+
+    applyLang(detectLang());
+  </script>
+</body>
+
+</html>
