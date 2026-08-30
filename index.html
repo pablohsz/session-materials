@@ -380,7 +380,9 @@
     <div class="mark" aria-hidden="true"><span></span></div>
 
     <h1 data-i18n="title">Session Materials</h1>
-    <p class="desc" data-i18n="description">Hey! Did you attend the session at the Learning Arena here at Blip id 2026? Check out the materials for the session titled: The anatomy of a gamified agent to create interactive journeys in Blip Studio.</p>
+    <p class="desc" data-i18n="description">Hey! Did you attend the session at the Learning Arena here at Blip id 2026?
+      Check out the materials for the session titled: The anatomy of a gamified agent to create interactive journeys in
+      Blip Studio.</p>
 
     <div class="links">
       <button type="button" class="btn btn-primary" id="open-chat">
@@ -474,7 +476,7 @@
   <script src="https://unpkg.com/blip-chat-widget" type="text/javascript"></script>
 
   <script>
-   
+
     const CONFIG = {
       chat: {
         appKey: "cHJvdG90eXBlZWNvc3lzdGVtbWlzc2lvbjo2ZTdjNWJjNC1jODU4LTQ2ZDYtOWY0MS1iYmYyZDI5NzAxMDg=",
@@ -527,18 +529,26 @@
         }
       }
     };
-   
+
 
     const STORAGE_KEY = "linktree-lang";
     const supported = Object.keys(CONFIG.translations);
     let currentDict = CONFIG.translations.pt;
-    let blipBuilt = false; 
+    let blipBuilt = false;
 
     function detectLang() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved && supported.includes(saved)) return saved;
       const nav = (navigator.language || "pt").slice(0, 2).toLowerCase();
       return supported.includes(nav) ? nav : "pt";
+    }
+
+    function uuidv4() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        const r = Math.random() * 16 | 0;
+        const v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
     }
 
     function applyLang(lang) {
@@ -562,7 +572,7 @@
       if (emptyMsg.style.display !== "none") emptyMsg.textContent = dict.chatEmpty;
     }
 
-    
+
     function ensureBlipChat() {
       const emptyMsg = document.getElementById("chat-empty-msg");
 
@@ -575,8 +585,9 @@
       if (blipBuilt) return;
       blipBuilt = true;
 
-      new BlipChat()
-        .withAppKey(CONFIG.chat.appKey)
+      var blipClient = new BlipChat();
+
+      blipClient.withAppKey(CONFIG.chat.appKey)
         .withTarget("blip-chat-target")
         .withCustomCommonUrl(CONFIG.chat.customCommonUrl)
         .withCustomStyle(`@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap');
@@ -633,6 +644,20 @@ body, * {
   color: #00295b !important;
   border-radius: 999px !important;
 }`)
+        .withAuth({
+          authType: BlipChat.DEV_AUTH,
+          userIdentity: uuidv4(),
+          userPassword: "guest-session"
+        })
+        .withEventHandler(BlipChat.LOAD_EVENT, function () {
+          blipClient.sendMessage({
+            "type": "text/plain",
+            "content": "Start",
+            "metadata": {
+              "#blip.hiddenMessage": true
+            }
+          });
+        })
         .build();
     }
 
